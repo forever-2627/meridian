@@ -8,7 +8,7 @@ switch between them without knowing which one it holds.
 interface Projection {
   readonly name: string;
   readonly ellipsoid: Ellipsoid;
-  readonly domain: Bounds;          // where forward() is defined
+  readonly domain: Bounds; // where forward() is defined
   forward(point: LatLng): PlanePoint;
   inverse(point: PlanePoint): LatLng;
 }
@@ -38,10 +38,10 @@ pick one, so each reports its distortion at a position:
 
 ```ts
 interface Distortion {
-  readonly scaleMeridian: number;   // h, along the meridian
-  readonly scaleParallel: number;   // k, along the parallel
-  readonly areaScale: number;       // h * k * sin(theta)
-  readonly maxAngularDistortion: number;  // omega, degrees
+  readonly scaleMeridian: number; // h, along the meridian
+  readonly scaleParallel: number; // k, along the parallel
+  readonly areaScale: number; // h * k * sin(theta)
+  readonly maxAngularDistortion: number; // omega, degrees
 }
 ```
 
@@ -52,7 +52,7 @@ something impossible.
 
 ## Web Mercator
 
-The projection every tiled basemap uses. It is *not* the ellipsoidal Mercator:
+The projection every tiled basemap uses. It is _not_ the ellipsoidal Mercator:
 it applies the spherical formulae to ellipsoidal latitudes, which is
 mathematically incoherent — the result is conformal nowhere — but it is what the
 tile schemes are defined against, and matching them matters more here than
@@ -61,7 +61,15 @@ purity.
     x = R * lambda
     y = R * ln(tan(pi/4 + phi/2))
 
-with `R` the WGS 84 semi-major axis, 6378137 m. Latitude is limited to
+with `R` the WGS 84 semi-major axis, 6378137 m. The implementation writes `y` as
+`R * asinh(tan phi)`, which is the same function and is better conditioned near
+the equator: `tan(pi/4)` is not exactly representable, so the logarithm form
+returns a fraction of a nanometre instead of zero there.
+
+Longitude is projected as given rather than folded, so the plane continues past
+`±R*pi` and repeats. A viewer drawing world copies either side of the
+antimeridian needs that continuation; a caller wanting a single world folds the
+position first. Latitude is limited to
 ±85.0511287798066°, the value at which `y` equals `x` at 180° and the plane
 becomes square. Outside that the formula is still defined but no tile scheme
 covers it, so the domain stops there.
