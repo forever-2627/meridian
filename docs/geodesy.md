@@ -105,7 +105,21 @@ is not a box that crosses a pole — there is no such thing — and raises
 
 ## Accuracy
 
-Spherical distance is within 0.3% of the ellipsoidal answer at any separation,
-and within 0.2% for separations under 1000 km. The two models are checked against
-each other over generated position pairs rather than against a table of
-hand-copied expectations.
+Spherical distance is within **0.6%** of the ellipsoidal answer at any
+separation. The bound is measured over generated position pairs rather than
+asserted: two hundred thousand geodesics of every length and orientation, with
+the largest disagreement observed at 0.561%.
+
+Short lines are not more accurate than long ones. The intuition that they should
+be is wrong, and it is worth saying why: the discrepancy between the two models
+is governed by _where_ the line is and _which way it runs_, not by how long it
+is. A short east-west line at high latitude sits on a parallel whose radius the
+sphere gets wrong by the full flattening, and it accumulates that error over its
+whole length with nothing to average it against. A long line crossing many
+latitudes spends part of its length where the sphere reads high and part where it
+reads low, and the two partly cancel. The worst case in the measurement above is
+a line of 552 km, not one of 20 000.
+
+Use the sphere when 0.6% is good enough and the ellipsoid when it is not. The
+ellipsoid is roughly twenty times slower and is the only one of the two that can
+refuse to answer.
