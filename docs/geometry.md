@@ -139,8 +139,12 @@ endpoint onto a boundary and repeating. It returns the clipped segment, or
 `null` when nothing survives.
 
 `clipRingToBox` is Sutherland–Hodgman, run once per box side, each pass walking
-the ring and emitting the intersection whenever an edge crosses the side. The
-algorithm is known to produce degenerate connecting edges when the input is
+the ring and emitting the intersection whenever an edge crosses the side.
+
+The ring must be simple. A ring that crosses itself has no interior for the
+algorithm to keep, and the shoelace area of the result can then exceed the
+shoelace area of the input, so the caller is responsible for not asking. The
+algorithm is also known to produce degenerate connecting edges when the input is
 concave and the result would be several disjoint pieces; those edges are
 traversed twice in opposite directions, contribute nothing to the area, and are
 left in place rather than being detected and removed. A caller that needs
