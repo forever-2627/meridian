@@ -135,9 +135,15 @@ listed more than once with different world offsets; the list carries the offset
 so a renderer can place both.
 
 `fitBounds` inverts the question: given a geographic box and a padding in pixels,
-find the largest zoom at which the box fits. It works on the rotated box, so
-fitting under a bearing gives a tighter view than fitting north-up and then
-rotating. A box of zero extent has no largest zoom; it takes `maxZoom`.
+find the largest zoom at which the box fits. It works on the rotated box, which
+under a bearing is wider and taller than the box itself, so fitting at a bearing
+zooms out further than fitting north-up would. That is the point of doing it: the
+cheap version, fitting north-up and then turning the map, leaves the corners of
+the box off the display. A box of zero extent has no largest zoom; it takes
+`maxZoom`.
+
+Padding may differ per edge, and asymmetric padding moves the centre as well as
+the zoom — the box is centred in what is left of the display, not in the display.
 
 ## Errors
 

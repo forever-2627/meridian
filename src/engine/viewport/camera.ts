@@ -158,15 +158,32 @@ export class Viewport {
    * world's width away.
    */
   project(point: LatLng): ScreenPoint {
-    const target = positionToWorld(point, this.zoom, this.tileSize);
-    const centre = this.centreWorld;
-    const ox = shortestWorldDeltaX(centre.x, target.x, this.zoom, this.tileSize);
-    const oy = target.y - centre.y;
-    return this.rotateIntoScreen(ox, oy);
+    return this.worldToScreen(positionToWorld(point, this.zoom, this.tileSize));
   }
 
   /** What is under a screen pixel. */
   unproject(point: ScreenPoint): LatLng {
+    const world = this.screenToWorld(point);
+    const size = worldSize(this.zoom, this.tileSize);
+    return worldToPosition(
+      worldPoint(
+        wrapWorldX(world.x, this.zoom, this.tileSize),
+        Math.min(size, Math.max(0, world.y)),
+      ),
+      this.zoom,
+      this.tileSize,
+    );
+  }
+
+  /**
+   * Where a screen point falls in world pixels at this zoom.
+   *
+   * The x is **not** wrapped and the y is not clamped: a display wider than the
+   * world at low zoom genuinely sees past both edges, and the tile picker needs
+   * to know which world copy each part of it is in. `unproject` folds; this does
+   * not.
+   */
+  screenToWorld(point: ScreenPoint): WorldPoint {
     require_(
       Number.isFinite(point.x) && Number.isFinite(point.y),
       'MALFORMED_INPUT',
@@ -175,12 +192,21 @@ export class Viewport {
     );
     const offset = this.rotateIntoWorld(point.x - this.width / 2, point.y - this.height / 2);
     const centre = this.centreWorld;
-    const size = worldSize(this.zoom, this.tileSize);
-    const y = Math.min(size, Math.max(0, centre.y + offset.y));
-    return worldToPosition(
-      worldPoint(wrapWorldX(centre.x + offset.x, this.zoom, this.tileSize), y),
-      this.zoom,
-      this.tileSize,
+    return worldPoint(centre.x + offset.x, centre.y + offset.y);
+  }
+
+  /** Where a world point at this zoom is drawn, taking the short way round in x. */
+  worldToScreen(point: WorldPoint): ScreenPoint {
+    require_(
+      Number.isFinite(point.x) && Number.isFinite(point.y),
+      'MALFORMED_INPUT',
+      'world coordinates must be finite',
+      { x: point.x, y: point.y },
+    );
+    const centre = this.centreWorld;
+    return this.rotateIntoScreen(
+      shortestWorldDeltaX(centre.x, point.x, this.zoom, this.tileSize),
+      point.y - centre.y,
     );
   }
 
