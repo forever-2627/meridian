@@ -54,6 +54,10 @@ parallel, so four tests settle it. An axis-aligned pair reduces to the ordinary
 box overlap, and the code takes that path when both angles are zero rather than
 running the general test on a special case.
 
+Touching does not count. Two labels sharing an edge are not overlapping, which is
+what lets a caller pack them edge to edge by asking for no padding; clearance is
+expressed as padding, not as a fudge inside the overlap test.
+
 Padding grows each rectangle before the test. It is applied per label, so a label
 that wants clearance carries it, rather than every test carrying a global
 constant.
