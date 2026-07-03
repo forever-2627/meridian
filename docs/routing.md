@@ -40,10 +40,13 @@ second time by a dearer path can be discarded without a comparison.
 
 `shortestPathAStar` is the same search with an admissible estimate added to the
 priority. The estimate is a function of two nodes and the caller supplies it; the
-package ships `straightLineEstimate`, which is the plane distance divided by the
-fastest cost per metre in the graph. Dividing by the fastest rate is what keeps
-it admissible: an estimate that ever exceeds the true remaining cost makes A*
-return a path that is merely good.
+package ships `straightLineEstimate`, which is the plane distance times the
+smallest cost per metre any edge in the graph charges. No walk covers a distance
+for less than the cheapest rate available anywhere, so that product never exceeds
+the true remaining cost, which is what makes it admissible — and an estimate that
+ever does exceed it makes A* return a path that is merely good. Zero-length edges
+take no part in the rate: they charge an infinite cost per metre, and the graph's
+cheapest rate would otherwise be theirs.
 
 Both return the same route on the same graph. A* settles fewer nodes when the
 estimate is informative and the same number when it is zero, and the tests assert
@@ -62,6 +65,24 @@ fraction is by cost, not by length — a road that is slow for its length crosse
 the boundary earlier along its shape than a fast one, and interpolating by length
 draws the boundary in the wrong place on exactly the roads that make a boundary
 interesting.
+
+## Cost of a search
+
+The work a search does is counted, not timed. Every route carries the number of
+nodes it settled and the number of priority comparisons its queue made, and the
+budget is stated in those two numbers so that it can be asserted rather than
+benchmarked.
+
+For a search that settles `n` nodes the queue may make at most `4n·log2(n+1)`
+comparisons, and a point-to-point search may settle at most a quarter of the
+nodes the targetless search settles on the same graph.
+
+Neither number is met by this build. The queue finds its minimum by scanning, so
+its comparisons grow with the square of `n`; and on a graph whose costs are not
+proportional to distance — which is every graph with a speed limit on it — the
+straight-line estimate is too weak to keep a point-to-point search from settling
+most of what a targetless one does. Both are recorded on every route so the
+distance from the budget is visible.
 
 ## Turn restrictions
 
@@ -86,6 +107,10 @@ estimate that is not a function. `UNKNOWN_PROJECTION` is not used here.
 `EMPTY_GEOMETRY` for an edge whose shape has fewer than two points.
 
 ## What this build does not do yet
+
+The comparison and settled-node budgets above are published and not met; see
+that section for what falls short and why a faster queue on its own does not
+reach either number.
 
 `shortestPathRestricted` and `isochrone` are specified above and are not
 implemented; both raise `NOT_IMPLEMENTED`. What is missing is the search over
