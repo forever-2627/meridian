@@ -81,6 +81,15 @@ result again at the same precision must not move it — that is the property the
 tests assert, and it is what makes a round trip through storage stable rather
 than slowly drifting each time a feature is read and written back.
 
+Well-known text declares its dimension in the header rather than in the
+positions, so a geometry carrying elevation is written `POINT Z (30 10 5)` and
+one without is written `POINT (30 10)`. The suffix belongs to every type,
+`GEOMETRYCOLLECTION` included, and a collection carries the suffix its members
+require. A geometry whose positions do not all carry the same number of
+ordinates cannot be written, since there is no one header that describes it, and
+that is refused rather than written as whichever the first position happened to
+be.
+
 Writing does not re-order rings and does not fix winding. A writer that quietly
 corrected its input would make `normaliseWinding` unobservable and would mean a
 geometry could not be written out exactly as held.
