@@ -44,9 +44,16 @@ north to south. The centre sample takes no part in its own gradient, which is
 what makes the estimate insensitive to a single bad sample.
 
 Slope is `atan(hypot(dz/dx, dz/dy))` in radians, and rises with the vertical
-exaggeration applied to the heights before the difference is taken. Aspect is the
-compass direction the surface faces, `atan2(dz/dy, −dz/dx)` folded into 0 to 360
-degrees clockwise from north, and is undefined where the slope is zero — a flat
+exaggeration applied to the heights before the difference is taken.
+
+Aspect is the compass direction the surface faces, which is downhill:
+`(90 − atan2(dz/dy, −dz/dx)) mod 360`, in degrees clockwise from north. The
+`90 −` is the conversion from a mathematical angle, measured anticlockwise from
+east, to a bearing, measured clockwise from north; folding the raw angle into
+0 to 360 instead leaves every aspect a quarter turn out and mirrored, which
+still reads as a plausible map. Note `dz/dy` above is south minus north, so it
+is negative where the ground rises northward. Aspect is undefined where the
+slope is zero — a flat
 sample faces nowhere, and reporting north for it draws a false lineation across
 every plain.
 
