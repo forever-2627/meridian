@@ -230,11 +230,36 @@ function writeBody(value: Geometry, precision: number): string {
   }
 }
 
-/** The header suffix for a geometry, from the ordinates its positions carry. */
+/**
+ * The header suffix for a geometry, from the ordinates its positions carry.
+ *
+ * The header stands for the whole geometry, so every position under it has to
+ * agree with it. Reading the dimension off the first position found and
+ * assuming the rest match writes a `Z` header over two-ordinate positions, or
+ * drops the elevation of every position after the first, and both come back
+ * out of a round trip as a geometry that never went in. A geometry whose
+ * positions disagree has no header that is true of all of it and is refused.
+ *
+ * Positions contribute regardless of how deeply they are nested, so a
+ * collection takes the dimension its members require and disagreement between
+ * two members is caught as readily as disagreement within one.
+ */
 export function dimensionOf(value: Geometry): Dimension {
   const positions = positionsOf(value);
-  const first = positions[0];
-  return first !== undefined && first.length === 3 ? 'XYZ' : 'XY';
+  let spatial: number | null = null;
+  for (const [index, position] of positions.entries()) {
+    if (spatial === null) {
+      spatial = position.length;
+      continue;
+    }
+    require_(
+      position.length === spatial,
+      'UNSUPPORTED_GEOMETRY',
+      'a geometry whose positions carry different numbers of ordinates has no header',
+      { index, expected: spatial, found: position.length },
+    );
+  }
+  return spatial === 3 ? 'XYZ' : 'XY';
 }
 
 /**

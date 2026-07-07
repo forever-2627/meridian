@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isGeoError, type GeoError } from '../core/errors.js';
 import { bboxOf, geometry, isEmptyGeometry, positionCount } from './geometry.js';
-import { parseWKT, writeWKT } from './wkt.js';
+import { dimensionOf, parseWKT, writeWKT } from './wkt.js';
 
 const SQUARE = [
   [35, 10],
@@ -229,5 +229,117 @@ describe('writeWKT', () => {
     const source = geometry('Polygon', [SQUARE]);
     const once = writeWKT(source, 4);
     expect(writeWKT(parseWKT(once), 4)).toBe(once);
+  });
+});
+
+describe('dimensionOf', () => {
+  it('reads a plain geometry as two-dimensional', () => {
+    expect(dimensionOf(geometry('Point', [30, 10]))).toBe('XY');
+    expect(dimensionOf(geometry('LineString', SQUARE))).toBe('XY');
+  });
+
+  it('reads a geometry carrying elevation as three-dimensional', () => {
+    expect(
+      dimensionOf(
+        geometry('LineString', [
+          [30, 10, 5],
+          [10, 30, 7],
+        ]),
+      ),
+    ).toBe('XYZ');
+  });
+
+  it('reads an empty geometry as two-dimensional', () => {
+    expect(dimensionOf(geometry('Point', []))).toBe('XY');
+  });
+
+  it('looks past the first position', () => {
+    // The header describes every position, so the one that disagrees may sit
+    // anywhere: a dimension decided from the first alone reports XY here.
+    const mixed = geometry('LineString', [
+      [30, 10],
+      [10, 30],
+      [40, 40, 9],
+    ]);
+    expect(() => dimensionOf(mixed)).toThrowError(/different numbers of ordinates/);
+  });
+
+  it('names the position that disagrees', () => {
+    const mixed = geometry('MultiPoint', [
+      [30, 10, 1],
+      [10, 30, 2],
+      [40, 40],
+    ]);
+    try {
+      dimensionOf(mixed);
+      throw new Error('expected a failure');
+    } catch (error) {
+      expect(isGeoError(error, 'UNSUPPORTED_GEOMETRY')).toBe(true);
+      expect((error as GeoError).detail).toMatchObject({ index: 2, expected: 3, found: 2 });
+    }
+  });
+
+  it('takes a collection from the members that carry positions', () => {
+    const collection = geometry('GeometryCollection', [
+      geometry('Point', []),
+      geometry('Point', [30, 10, 4]),
+    ]);
+    expect(dimensionOf(collection)).toBe('XYZ');
+  });
+
+  it('catches two members that disagree with each other', () => {
+    const collection = geometry('GeometryCollection', [
+      geometry('Point', [30, 10, 4]),
+      geometry('Point', [10, 30]),
+    ]);
+    expect(() => dimensionOf(collection)).toThrowError(/different numbers of ordinates/);
+  });
+});
+
+describe('writeWKT with elevation', () => {
+  it('marks a three-dimensional point in the header', () => {
+    expect(writeWKT(geometry('Point', [30, 10, 5]))).toBe('POINT Z (30 10 5)');
+  });
+
+  it('marks a three-dimensional polygon in the header', () => {
+    const ring = SQUARE.map(([lon, lat]) => [lon as number, lat as number, 2]);
+    expect(writeWKT(geometry('Polygon', [ring]))).toBe(
+      'POLYGON Z ((35 10 2, 45 45 2, 15 40 2, 35 10 2))',
+    );
+  });
+
+  it('marks a collection whose members carry elevation', () => {
+    const collection = geometry('GeometryCollection', [
+      geometry('Point', [30, 10, 5]),
+      geometry('Point', [10, 30, 6]),
+    ]);
+    expect(writeWKT(collection)).toBe(
+      'GEOMETRYCOLLECTION Z (POINT Z (30 10 5), POINT Z (10 30 6))',
+    );
+  });
+
+  it('survives a round trip with elevation', () => {
+    const text = 'MULTIPOINT Z (30 10 1, 10 30 2, 40 40 3)';
+    expect(writeWKT(parseWKT(text))).toBe(text);
+  });
+
+  it('refuses a geometry it has no header for', () => {
+    const mixed = geometry('LineString', [
+      [30, 10, 5],
+      [10, 30],
+    ]);
+    expect(() => writeWKT(mixed)).toThrowError(/no header/);
+  });
+
+  it('refuses a collection whose members disagree', () => {
+    const collection = geometry('GeometryCollection', [
+      geometry('Point', [30, 10]),
+      geometry('Point', [10, 30, 5]),
+    ]);
+    expect(() => writeWKT(collection)).toThrowError(/no header/);
+  });
+
+  it('writes an empty geometry without a suffix', () => {
+    expect(writeWKT(geometry('Point', []))).toBe('POINT EMPTY');
   });
 });
