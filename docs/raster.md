@@ -111,7 +111,11 @@ samples at all.
 ## What this build does not do yet
 
 Contours are specified above and are not extracted. `contourLines` raises
-`NOT_IMPLEMENTED`. What is missing is the marching-squares classification, the
-saddle rule, the interpolation of each crossing along its cell edge, and the
-stitching of the resulting segments into rings and open lines. The grid, the
-gradient, slope, aspect and hillshade are all built and tested.
+`NOT_IMPLEMENTED`. What is missing is the sixteen-case marching-squares
+classification, the saddle rule the two ambiguous cases need, and the stitching
+of the loose per-cell segments into rings and open lines. The pieces that stand
+apart from those are built and tested: reading a cell's four corners,
+`cellAverage` for the value a saddle turns on, the levels a given interval puts
+inside a grid's range, and the interpolation of one crossing along one cell
+edge. The grid, the gradient, slope, aspect and hillshade are all built and
+tested as well.
