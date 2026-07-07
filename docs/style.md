@@ -58,9 +58,12 @@ be sorted to make sense is usually a typo rather than an ordering preference.
 Numbers interpolate arithmetically and colours channel by channel. Anything else
 cannot be interpolated and is an error.
 
-An exponential interpolation with base `b` puts the fraction at
-`(b^t − 1) / (b^base − 1)` where `t` is the position between the stops. A base of
-1 is linear, and that case is handled directly rather than by the formula, which
+An exponential interpolation with base `b` between stops `d` apart puts the
+fraction at `(b^(t·d) − 1) / (b^d − 1)`, where `t` is the position between those
+two stops from 0 to 1. The gap between the stops is in the formula, not only the
+position within it, which is what makes a curve over stops at 0 and 10 the same
+shape as the same curve over stops at 0 and 20 rather than a steeper one. A base
+of 1 is linear, and is taken directly rather than through the formula, which
 divides by zero there.
 
 `["step", input, first, stop, value, …]` is the same shape without the blending:
