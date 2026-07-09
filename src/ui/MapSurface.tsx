@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import type { LatLng } from '../engine/geodesy/types.js';
 import { screenPoint, type ScreenPoint, type Viewport } from '../engine/viewport/camera.js';
 import {
   IDLE,
@@ -24,6 +25,8 @@ export interface MapSurfaceProps {
   /** Whether two fingers may turn the map. Off by default: it is easy to do by accident. */
   readonly rotate?: boolean;
   readonly onResize?: (width: number, height: number) => void;
+  /** Called with what is under the pointer, and with null when it leaves. */
+  readonly onHover?: (at: LatLng | null) => void;
   readonly children?: ReactNode;
 }
 
@@ -42,6 +45,7 @@ export function MapSurface({
   onGestureStart,
   rotate = false,
   onResize,
+  onHover,
   children,
 }: MapSurfaceProps) {
   const host = useRef<HTMLDivElement | null>(null);
@@ -79,6 +83,7 @@ export function MapSurface({
 
   const handleMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>): void => {
+      if (onHover !== undefined) onHover(viewport.unproject(pointIn(event.clientX, event.clientY)));
       if (gesture.start === null) return;
       const moved = track(event);
       const others = gesture.pointers.filter((pointer) => pointer.id !== moved.id);
@@ -90,8 +95,12 @@ export function MapSurface({
           : dragTo(gesture, moved);
       if (next !== null) onViewport(next);
     },
-    [gesture, onViewport, rotate, track],
+    [gesture, onHover, onViewport, pointIn, rotate, track, viewport],
   );
+
+  const handleLeave = useCallback((): void => {
+    if (onHover !== undefined) onHover(null);
+  }, [onHover]);
 
   const handleUp = useCallback(
     (event: React.PointerEvent<HTMLDivElement>): void => {
@@ -151,6 +160,7 @@ export function MapSurface({
       onPointerMove={handleMove}
       onPointerUp={handleUp}
       onPointerCancel={handleUp}
+      onPointerLeave={handleLeave}
       onDoubleClick={handleDoubleClick}
       onKeyDown={handleKey}
     >

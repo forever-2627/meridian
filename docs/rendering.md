@@ -99,6 +99,39 @@ pixel ratio once, before anything is drawn, so nothing downstream of that has to
 know the ratio. Sizes in the style — a line width, a circle radius, a text size —
 are in CSS pixels for the same reason.
 
+## The scale bar
+
+A bar is the largest distance of the form 1, 2 or 5 times a power of ten whose
+length on screen fits inside the room it has been given. One, two and five
+because they are the numbers a reader can subdivide at a glance: half of a 2 km
+bar is 1 km and a fifth of a 5 km bar is 1 km, whereas a third of a 3 km bar is
+nothing anybody wants to work out. Rounding is always downward — a bar that
+overflows its box is a layout fault, and one drawn shorter than it claims is a
+lie about the map.
+
+The length is measured at the row of the display the bar is drawn on, not at the
+centre of the map. Mercator's scale grows as one over the cosine of the latitude,
+so a tall window over Scandinavia differs by several percent between its middle
+and its foot, and the bar is wrong by that much for no reason at all.
+
+The printed ratio beside it — one to fifty thousand and so on — assumes the
+display's pixels are the size the standard says they are, which almost none of
+them are. That is why the bar is the primary readout and the ratio is a
+secondary one: the bar stays true when the page itself is zoomed and the ratio
+does not.
+
+## Turning a layer off
+
+A style the reader has edited is derived from the original, never stored beside
+it. A hidden layer is **removed** from the derived style rather than given an
+opacity of zero: the two look identical and are not, because a layer at zero
+opacity is still matched, resolved, clipped and sorted for every feature it
+covers, so turning off the heaviest layer on the map would save nothing.
+
+A fade multiplies whatever the layer already said instead of replacing it, so a
+style that varies its own opacity with the zoom goes on doing that at reduced
+strength.
+
 ## Errors
 
 `MALFORMED_INPUT` for a non-finite pixel ratio, or one that is not positive.
