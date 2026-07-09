@@ -77,12 +77,44 @@ For a search that settles `n` nodes the queue may make at most `4n·log2(n+1)`
 comparisons, and a point-to-point search may settle at most a quarter of the
 nodes the targetless search settles on the same graph.
 
-Neither number is met by this build. The queue finds its minimum by scanning, so
-its comparisons grow with the square of `n`; and on a graph whose costs are not
-proportional to distance — which is every graph with a speed limit on it — the
-straight-line estimate is too weak to keep a point-to-point search from settling
-most of what a targetless one does. Both are recorded on every route so the
-distance from the budget is visible.
+Both numbers are met. The comparison bound is met by keeping the queue in a
+binary heap, where a push walks one item towards the root and a pop walks one
+down from it, so the work per operation is the depth of the tree rather than its
+size. The heap holds one entry per node rather than one per push: a search that
+finds a cheaper way to a node it has already queued lowers that entry in place,
+which keeps the queue as long as the number of nodes and not the number of edges
+relaxed.
+
+The settling bound is met by a `RoutePlanner`, which is a graph prepared for
+repeated routing. A single query cannot afford to learn anything about the graph
+first and so has nothing to go on but the positions of the nodes; a planner
+places a handful of landmarks up front, each as far from the others as it will
+go, and records what every node costs to reach from each landmark and what each
+landmark costs to reach from every node. Both directions, because a one-way
+street makes those two different numbers.
+
+The bound that gives is a difference of costs rather than a distance, which is
+what makes it worth having on a graph with speed limits: for any landmark, the
+cost from here to the target is at least what the landmark costs to reach the
+target minus what it costs to reach here, and at least what the landmark costs
+from here minus what it costs from the target. Every landmark states two such
+bounds, all of them are true, and the largest wins. A straight line cannot
+compete, because a motorway and a farm track of the same length are the same
+length.
+
+A second route to the same walk is `shortestPathBidirectional`, which searches
+from both ends and stops when the sum of the two frontiers' next priorities
+catches the best walk found so far. The two ends meeting is not the stopping
+condition and using it as one returns a walk that is usually not the cheapest,
+since the cheapest can pass through a node neither end has settled yet. It
+settles fewer nodes than a one-ended search without needing a prepared graph,
+which is what answers a query on a graph no planner has been built for.
+
+`LinearQueue` is kept. It finds its minimum by scanning, so its comparisons grow
+with the square of `n` and it passes the budget while the queue is still small,
+but it is short enough to be obviously correct and it is what the heap is
+checked against: the two settle ties the same way, so swapping one for the other
+cannot change which of several equally cheap walks comes back.
 
 ## Turn restrictions
 

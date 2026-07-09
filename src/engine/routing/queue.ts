@@ -35,9 +35,12 @@ interface Slot<T> {
  * A priority queue that finds its minimum by scanning.
  *
  * Every pop walks the whole queue, so a search that settles `n` nodes does work
- * proportional to `n` squared. It is correct, it is short enough to be obviously
- * correct, and it is the thing to replace when the graphs get large — see the
- * budget in `routing.md`.
+ * proportional to `n` squared, which passes the budget in `routing.md` while the
+ * queue is still small. The searches use {@link BinaryHeap} instead. This is
+ * kept because it is short enough to be obviously correct, and because it is
+ * what the heap is checked against: the two settle ties the same way, so
+ * swapping one for the other cannot change which of several equally cheap walks
+ * comes back.
  */
 export class LinearQueue<T> implements PriorityQueue<T> {
   private readonly slots: Slot<T>[] = [];

@@ -1,6 +1,6 @@
 import { require_ } from '../core/errors.js';
 import { distance } from '../geometry/vector.js';
-import { LinearQueue } from './queue.js';
+import { BinaryHeap } from './heap.js';
 import type { RouteGraph, RouteNode } from './graph.js';
 
 /** A walk through the graph, with what it cost and what it took to find. */
@@ -55,7 +55,7 @@ export interface PathTree {
  */
 export function shortestPathTree(graph: RouteGraph, origin: string): PathTree {
   graph.node(origin);
-  const queue = new LinearQueue<string>();
+  const queue = new BinaryHeap<string>({ key: (id) => id });
   const costs = new Map<string, number>([[origin, 0]]);
   const arrivedBy = new Map<string, string>();
   const settled = new Set<string>();
@@ -104,6 +104,45 @@ export function routeFromTree(graph: RouteGraph, tree: PathTree, to: string): Ro
 }
 
 /**
+ * The cheapest walk from every node that can reach a target, to that target.
+ *
+ * The same search run along the edges backwards. A cost held here is the cost
+ * of getting *to* the target rather than away from the origin, which is what a
+ * lower bound on the remaining cost needs and what the backward half of a
+ * two-ended search settles.
+ */
+export function inwardPathTree(graph: RouteGraph, target: string): PathTree {
+  graph.node(target);
+  const queue = new BinaryHeap<string>({ key: (id) => id });
+  const costs = new Map<string, number>([[target, 0]]);
+  const arrivedBy = new Map<string, string>();
+  const settled = new Set<string>();
+  queue.push(target, 0);
+
+  while (queue.size > 0) {
+    const entry = queue.pop();
+    if (entry === null) break;
+    if (settled.has(entry.value)) continue;
+    settled.add(entry.value);
+    const here = costs.get(entry.value) ?? Infinity;
+    for (const edge of graph.to(entry.value)) {
+      const candidate = here + edge.cost;
+      if (candidate >= (costs.get(edge.from) ?? Infinity)) continue;
+      costs.set(edge.from, candidate);
+      arrivedBy.set(edge.from, edge.id);
+      queue.push(edge.from, candidate);
+    }
+  }
+  return {
+    origin: target,
+    costs,
+    arrivedBy,
+    settled: settled.size,
+    comparisons: queue.comparisons,
+  };
+}
+
+/**
  * The cheapest walk between two nodes.
  *
  * Dijkstra's algorithm: a node is settled once, and the cost it is settled with
@@ -136,7 +175,7 @@ export function shortestPathAStar(
 function searchWith(graph: RouteGraph, from: string, to: string, estimate: Estimate): Route | null {
   const source = graph.node(from);
   const target = graph.node(to);
-  const queue = new LinearQueue<string>();
+  const queue = new BinaryHeap<string>({ key: (id) => id });
   const costs = new Map<string, number>([[from, 0]]);
   const arrivedBy = new Map<string, string>();
   const settled = new Set<string>();
