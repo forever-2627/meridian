@@ -1,0 +1,88 @@
+{
+  "note": "encoded from the published algorithm, not from the engine encoder",
+  "cases": [
+    {
+      "name": "ascending",
+      "precision": 5,
+      "path": [
+        [
+          -120.2,
+          38.5
+        ],
+        [
+          -120.95,
+          40.7
+        ],
+        [
+          -126.453,
+          43.252
+        ]
+      ],
+      "encoded": "_p~iF~ps|U_ulLnnqC_mqNvxq`@"
+    },
+    {
+      "name": "repeated",
+      "precision": 5,
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1.00001,
+          1
+        ]
+      ],
+      "encoded": "_ibE_ibE???A"
+    },
+    {
+      "name": "crossing-zero",
+      "precision": 5,
+      "path": [
+        [
+          -0.001,
+          0.001
+        ],
+        [
+          0.001,
+          -0.001
+        ]
+      ],
+      "encoded": "gEfEnKoK"
+    },
+    {
+      "name": "coarse",
+      "precision": 4,
+      "path": [
+        [
+          -3.1234,
+          55.9876
+        ],
+        [
+          -3.2,
+          56.1
+        ]
+      ],
+      "encoded": "goda@b_|@geAzn@"
+    },
+    {
+      "name": "fine",
+      "precision": 6,
+      "path": [
+        [
+          139.6917,
+          35.6895
+        ],
+        [
+          139.7,
+          35.69
+        ]
+      ],
+      "encoded": "w`iacAgjbmiGg^weO"
+    }
+  ]
+}

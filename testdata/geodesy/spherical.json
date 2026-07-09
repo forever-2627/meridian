@@ -1,0 +1,468 @@
+{
+  "note": "great-circle values derived from chord length and a stepped bearing",
+  "radiusMetres": 6371007.181,
+  "places": [
+    {
+      "name": "greenwich",
+      "lon": 0,
+      "lat": 51.4779
+    },
+    {
+      "name": "reykjavik",
+      "lon": -21.9426,
+      "lat": 64.1466
+    },
+    {
+      "name": "quito",
+      "lon": -78.4678,
+      "lat": -0.1807
+    },
+    {
+      "name": "singapore",
+      "lon": 103.8198,
+      "lat": 1.3521
+    },
+    {
+      "name": "wellington",
+      "lon": 174.7762,
+      "lat": -41.2865
+    },
+    {
+      "name": "cape-town",
+      "lon": 18.4241,
+      "lat": -33.9249
+    },
+    {
+      "name": "anchorage",
+      "lon": -149.9003,
+      "lat": 61.2181
+    },
+    {
+      "name": "suva",
+      "lon": 178.4419,
+      "lat": -18.1416
+    }
+  ],
+  "cases": [
+    {
+      "from": "greenwich",
+      "to": "reykjavik",
+      "metres": 1897378.7969593243,
+      "initialBearing": 326.2669893618568,
+      "reverseInitialBearing": 127.52003953652218,
+      "midpoint": {
+        "lon": -9.01315060299368,
+        "lat": 58.27184232352431
+      },
+      "quarter": {
+        "lon": -4.125534237233785,
+        "lat": 54.95772098220673
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "quito",
+      "metres": 9228064.681158576,
+      "initialBearing": 260.8182817860839,
+      "reverseInitialBearing": 37.940259595770726,
+      "midpoint": {
+        "lon": -49.98017639664969,
+        "lat": 31.342972252087183
+      },
+      "quarter": {
+        "lon": -29.16425042117191,
+        "lat": 44.14100612890334
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "singapore",
+      "metres": 10839865.364723004,
+      "initialBearing": 78.27235576828349,
+      "reverseInitialBearing": 322.41158774466146,
+      "midpoint": {
+        "lon": 68.41763697499472,
+        "lat": 37.66868710700402
+      },
+      "quarter": {
+        "lon": 38.84570533472316,
+        "lat": 49.89722289142514
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "wellington",
+      "metres": 18813902.94933741,
+      "initialBearing": 21.408530251574916,
+      "reverseInitialBearing": 342.38952616151136,
+      "midpoint": {
+        "lon": 151.40042729733233,
+        "lat": 40.61055328049293
+      },
+      "quarter": {
+        "lon": 96.8584600806906,
+        "lat": 75.67467500095972
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "cape-town",
+      "metres": 9665515.976195117,
+      "initialBearing": 164.7740876892599,
+      "reverseInitialBearing": 348.63117171933493,
+      "midpoint": {
+        "lon": 10.535704165806202,
+        "lat": 8.887018817949604
+      },
+      "quarter": {
+        "lon": 6.465300806632662,
+        "lat": 30.282513329732
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "anchorage",
+      "metres": 7201926.5973406155,
+      "initialBearing": 344.51827959113473,
+      "reverseInitialBearing": 20.199478750577953,
+      "midpoint": {
+        "lon": -49.49513964434435,
+        "lat": 79.1623272855992
+      },
+      "quarter": {
+        "lon": -10.86390030009434,
+        "lat": 66.73809066232921
+      }
+    },
+    {
+      "from": "greenwich",
+      "to": "suva",
+      "metres": 16305741.608450267,
+      "initialBearing": 2.6933091169408954,
+      "reverseInitialBearing": 358.23518614541257,
+      "midpoint": {
+        "lon": 175.48365363512252,
+        "lat": 55.13554342727375
+      },
+      "quarter": {
+        "lon": 40.365424146568564,
+        "lat": 87.51721566786857
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "quito",
+      "metres": 8478636.006305313,
+      "initialBearing": 239.1746703623447,
+      "reverseInitialBearing": 21.991545045047587,
+      "midpoint": {
+        "lon": -62.12587707667132,
+        "lat": 34.74848647554205
+      },
+      "quarter": {
+        "lon": -48.43268979871196,
+        "lat": 51.03994656986814
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "singapore",
+      "metres": 11509338.605264597,
+      "initialBearing": 56.54229905588551,
+      "reverseInitialBearing": 338.6593892985909,
+      "midpoint": {
+        "lon": 78.40994181437456,
+        "lat": 48.23678188136248
+      },
+      "quarter": {
+        "lon": 42.28321160615361,
+        "lat": 66.15034792426512
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "wellington",
+      "metres": 17254851.668373603,
+      "initialBearing": 329.0098061714843,
+      "reverseInitialBearing": 17.38590189240449,
+      "midpoint": {
+        "lon": -164.62597623172005,
+        "lat": 33.95283265547094
+      },
+      "quarter": {
+        "lon": -135.91796306063142,
+        "lat": 69.32583940554703
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "cape-town",
+      "metres": 11463592.618139165,
+      "initialBearing": 146.51146235501267,
+      "reverseInitialBearing": 343.14369065569264,
+      "midpoint": {
+        "lon": 4.763055257931934,
+        "lat": 15.951416363246272
+      },
+      "quarter": {
+        "lon": -3.4902810395745076,
+        "lat": 40.71178127795187
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "anchorage",
+      "metres": 5418639.803958678,
+      "initialBearing": 329.6634089423696,
+      "reverseInitialBearing": 27.22244115335468,
+      "midpoint": {
+        "lon": -91.70968105197053,
+        "lat": 77.16897757676446
+      },
+      "quarter": {
+        "lon": -44.05384340271874,
+        "lat": 73.55050260229746
+      }
+    },
+    {
+      "from": "reykjavik",
+      "to": "suva",
+      "metres": 14673582.867512777,
+      "initialBearing": 333.567235305143,
+      "reverseInitialBearing": 11.78674903659737,
+      "midpoint": {
+        "lon": -165.89002047963774,
+        "lat": 46.300017207395534
+      },
+      "quarter": {
+        "lon": -128.7079585841569,
+        "lat": 75.33638096989654
+      }
+    },
+    {
+      "from": "quito",
+      "to": "singapore",
+      "metres": 19729353.800594836,
+      "initialBearing": 297.129287888255,
+      "reverseInitialBearing": 62.901316271094515,
+      "midpoint": {
+        "lon": -166.93157454555558,
+        "lat": 27.117207601743413
+      },
+      "quarter": {
+        "lon": -119.45921431682629,
+        "lat": 18.45431044907577
+      }
+    },
+    {
+      "from": "quito",
+      "to": "wellington",
+      "metres": 11385162.103665113,
+      "initialBearing": 227.44851752594766,
+      "reverseInitialBearing": 101.37244600078884,
+      "midpoint": {
+        "lon": -121.03511561308433,
+        "lat": -31.935394561698185
+      },
+      "quarter": {
+        "lon": -97.92472804332665,
+        "lat": -17.158308186541582
+      }
+    },
+    {
+      "from": "quito",
+      "to": "cape-town",
+      "metres": 10631693.186930766,
+      "initialBearing": 124.13241641992806,
+      "reverseInitialBearing": 265.99045855703133,
+      "midpoint": {
+        "lon": -36.01327758926527,
+        "lat": -24.69765314823442
+      },
+      "quarter": {
+        "lon": -58.307028895405274,
+        "lat": -13.311156620245647
+      }
+    },
+    {
+      "from": "quito",
+      "to": "anchorage",
+      "metres": 9044753.632053467,
+      "initialBearing": 332.50459919973434,
+      "reverseInitialBearing": 106.48925400080947,
+      "midpoint": {
+        "lon": -100.05872675460431,
+        "lat": 35.14889264174208
+      },
+      "quarter": {
+        "lon": -88.16746029017675,
+        "lat": 17.77637899739304
+      }
+    },
+    {
+      "from": "quito",
+      "to": "suva",
+      "metres": 11383173.012424752,
+      "initialBearing": 251.36963183915407,
+      "reverseInitialBearing": 94.31642562007607,
+      "midpoint": {
+        "lon": -128.1748293588199,
+        "lat": -14.530411238374422
+      },
+      "quarter": {
+        "lon": -102.89005509412105,
+        "lat": -8.096590275068866
+      }
+    },
+    {
+      "from": "singapore",
+      "to": "wellington",
+      "metres": 8531989.975617738,
+      "initialBearing": 133.13198371708086,
+      "reverseInitialBearing": 283.84844210877617,
+      "midpoint": {
+        "lon": 133.52730612271364,
+        "lat": -23.936253434744113
+      },
+      "quarter": {
+        "lon": 117.99290004300263,
+        "lat": -11.67112517761654
+      }
+    },
+    {
+      "from": "singapore",
+      "to": "cape-town",
+      "metres": 9667047.762684423,
+      "initialBearing": 235.92191756503468,
+      "reverseInitialBearing": 86.30412926404153,
+      "midpoint": {
+        "lon": 66.02109234726643,
+        "lat": -21.607553079883367
+      },
+      "quarter": {
+        "lon": 85.63200910683905,
+        "lat": -10.691070759101382
+      }
+    },
+    {
+      "from": "singapore",
+      "to": "anchorage",
+      "metres": 10737057.777792053,
+      "initialBearing": 27.724319337561553,
+      "reverseInitialBearing": 284.99201112749563,
+      "midpoint": {
+        "lon": 131.94239400816588,
+        "lat": 42.55034687858069
+      },
+      "quarter": {
+        "lon": 115.70825298771615,
+        "lat": 22.547590648534534
+      }
+    },
+    {
+      "from": "singapore",
+      "to": "suva",
+      "metres": 8433334.48873846,
+      "initialBearing": 109.09665433382747,
+      "reverseInitialBearing": 276.21490257185087,
+      "midpoint": {
+        "lon": 140.02410152006644,
+        "lat": -10.50942716812264
+      },
+      "quarter": {
+        "lon": 121.76613524993726,
+        "lat": -4.815978325314405
+      }
+    },
+    {
+      "from": "wellington",
+      "to": "cape-town",
+      "metres": 11309245.466497632,
+      "initialBearing": 199.87096469647716,
+      "reverseInitialBearing": 162.07282014814473,
+      "midpoint": {
+        "lon": 83.28359984367394,
+        "lat": -74.71059148351856
+      },
+      "quarter": {
+        "lon": 155.2798958565571,
+        "lat": -64.06984955770426
+      }
+    },
+    {
+      "from": "wellington",
+      "to": "anchorage",
+      "metres": 11836348.248890424,
+      "initialBearing": 16.873686663558487,
+      "reverseInitialBearing": 206.93634120176324,
+      "midpoint": {
+        "lon": -171.5499654763795,
+        "lat": 10.423430963676212
+      },
+      "quarter": {
+        "lon": -177.4680290309793,
+        "lat": -15.53483139252132
+      }
+    },
+    {
+      "from": "wellington",
+      "to": "suva",
+      "metres": 2597176.295635012,
+      "initialBearing": 8.815240405052748,
+      "reverseInitialBearing": 186.960085137084,
+      "midpoint": {
+        "lon": 176.8233181156805,
+        "lat": -29.726501586408734
+      },
+      "quarter": {
+        "lon": 175.8736877444736,
+        "lat": -35.5108012052879
+      }
+    },
+    {
+      "from": "cape-town",
+      "to": "anchorage",
+      "metres": 16867321.621992286,
+      "initialBearing": 348.14320731541363,
+      "reverseInitialBearing": 20.73813339824011,
+      "midpoint": {
+        "lon": 3.209086909898817,
+        "lat": 40.61218907733478
+      },
+      "quarter": {
+        "lon": 11.156793759599214,
+        "lat": 3.3732083640714894
+      }
+    },
+    {
+      "from": "cape-town",
+      "to": "suva",
+      "metres": 13850514.252020452,
+      "initialBearing": 156.77585823258994,
+      "reverseInitialBearing": 200.14020181105667,
+      "midpoint": {
+        "lon": 119.45611011639785,
+        "lat": -69.16698716140466
+      },
+      "quarter": {
+        "lon": 43.0448207160093,
+        "lat": -60.69382081484216
+      }
+    },
+    {
+      "from": "anchorage",
+      "to": "suva",
+      "metres": 9263262.179004306,
+      "initialBearing": 210.1441846752948,
+      "reverseInitialBearing": 14.74010502517666,
+      "midpoint": {
+        "lon": -171.0329767326012,
+        "lat": 22.219104728184778
+      },
+      "quarter": {
+        "lon": -163.83693724341083,
+        "lat": 42.15643385449842
+      }
+    }
+  ]
+}

@@ -36,5 +36,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Regenerate fixtures
+        run: npm run fixtures:generate
+      - name: Fail if a regenerated fixture differs from the shipped one
+        run: git diff --exit-code -- testdata
       - name: Re-verify shipped fixtures
         run: npm run fixtures:verify

@@ -1,0 +1,357 @@
+{
+  "note": "heights sampled from surfaces whose slope and aspect are known in closed form",
+  "surfaces": [
+    {
+      "name": "east-facing",
+      "side": 5,
+      "spacingMetres": 30,
+      "heights": [
+        100,
+        97,
+        94,
+        91,
+        88,
+        100,
+        97,
+        94,
+        91,
+        88,
+        100,
+        97,
+        94,
+        91,
+        88,
+        100,
+        97,
+        94,
+        91,
+        88,
+        100,
+        97,
+        94,
+        91,
+        88
+      ],
+      "expected": [
+        {
+          "column": 1,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 90
+        }
+      ]
+    },
+    {
+      "name": "north-facing",
+      "side": 5,
+      "spacingMetres": 30,
+      "heights": [
+        112,
+        112,
+        112,
+        112,
+        112,
+        109,
+        109,
+        109,
+        109,
+        109,
+        106,
+        106,
+        106,
+        106,
+        106,
+        103,
+        103,
+        103,
+        103,
+        103,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "expected": [
+        {
+          "column": 1,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "slopeDegrees": 5.710593137499643,
+          "aspectDegrees": 180
+        }
+      ]
+    },
+    {
+      "name": "north-east-facing",
+      "side": 5,
+      "spacingMetres": 30,
+      "heights": [
+        106,
+        104.5,
+        103,
+        101.5,
+        100,
+        104.5,
+        103,
+        101.5,
+        100,
+        98.5,
+        103,
+        101.5,
+        100,
+        98.5,
+        97,
+        101.5,
+        100,
+        98.5,
+        97,
+        95.5,
+        100,
+        98.5,
+        97,
+        95.5,
+        94
+      ],
+      "expected": [
+        {
+          "column": 1,
+          "row": 1,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "slopeDegrees": 4.044691235386269,
+          "aspectDegrees": 135
+        }
+      ]
+    },
+    {
+      "name": "dome",
+      "side": 5,
+      "spacingMetres": 30,
+      "heights": [
+        499.9712,
+        499.982,
+        499.9856,
+        499.982,
+        499.9712,
+        499.982,
+        499.9928,
+        499.9964,
+        499.9928,
+        499.982,
+        499.9856,
+        499.9964,
+        500,
+        499.9964,
+        499.9856,
+        499.982,
+        499.9928,
+        499.9964,
+        499.9928,
+        499.982,
+        499.9712,
+        499.982,
+        499.9856,
+        499.982,
+        499.9712
+      ],
+      "expected": [
+        {
+          "column": 1,
+          "row": 1,
+          "slopeDegrees": 0.019446831682235176,
+          "aspectDegrees": 315
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "slopeDegrees": 0.013750986819120813,
+          "aspectDegrees": 0
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "slopeDegrees": 0.019446831682235176,
+          "aspectDegrees": 45
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "slopeDegrees": 0.013750986819120813,
+          "aspectDegrees": 270
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "slopeDegrees": 0,
+          "aspectDegrees": null
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "slopeDegrees": 0.013750986819120813,
+          "aspectDegrees": 90
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "slopeDegrees": 0.019446831682235176,
+          "aspectDegrees": 225
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "slopeDegrees": 0.013750986819120813,
+          "aspectDegrees": 180
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "slopeDegrees": 0.019446831682235176,
+          "aspectDegrees": 135
+        }
+      ]
+    }
+  ]
+}

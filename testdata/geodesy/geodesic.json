@@ -1,0 +1,64 @@
+{
+  "note": "meridian arcs by Simpson integration of the meridional radius; equator arcs exact",
+  "ellipsoid": "WGS84",
+  "meridians": [
+    {
+      "fromLat": 0,
+      "toLat": 10,
+      "lon": 7.5,
+      "metres": 1105854.8332343714
+    },
+    {
+      "fromLat": 0,
+      "toLat": 45,
+      "lon": 7.5,
+      "metres": 4984944.377977732
+    },
+    {
+      "fromLat": 10,
+      "toLat": 60,
+      "lon": 7.5,
+      "metres": 5548217.986256137
+    },
+    {
+      "fromLat": -30,
+      "toLat": 30,
+      "lon": 7.5,
+      "metres": 6640226.795880762
+    },
+    {
+      "fromLat": 50,
+      "toLat": 51,
+      "lon": 7.5,
+      "metres": 111238.68085995787
+    },
+    {
+      "fromLat": -80,
+      "toLat": -79,
+      "lon": 7.5,
+      "metres": 111656.46477559513
+    }
+  ],
+  "equators": [
+    {
+      "fromLon": 0,
+      "toLon": 1,
+      "metres": 111319.49079327357
+    },
+    {
+      "fromLon": 0,
+      "toLon": 45,
+      "metres": 5009377.085697311
+    },
+    {
+      "fromLon": -20,
+      "toLon": 20,
+      "metres": 4452779.631730943
+    },
+    {
+      "fromLon": 170,
+      "toLon": -170,
+      "metres": 2226389.8158654715
+    }
+  ]
+}

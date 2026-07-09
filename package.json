@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "fixtures:generate": "node --experimental-strip-types tools/fixtures/generate.ts",
     "fixtures:verify": "vitest run --project fixtures --passWithNoTests"
   },
   "dependencies": {

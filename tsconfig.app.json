@@ -19,5 +19,5 @@
     "composite": true,
     "types": ["vitest/globals"]
   },
-  "include": ["src", "tools"]
+  "include": ["src"]
 }
