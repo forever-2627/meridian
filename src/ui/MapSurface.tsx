@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { LatLng } from '../engine/geodesy/types.js';
 import { screenPoint, type ScreenPoint, type Viewport } from '../engine/viewport/camera.js';
 import {
   IDLE,
@@ -16,6 +15,9 @@ import {
 } from './gestures.js';
 import { useElementSize } from './useElementSize.js';
 
+/** How far a pointer may slide between press and release and still be a click. */
+export const CLICK_SLOP_PX = 4;
+
 /** What the surface needs to drive a camera. */
 export interface MapSurfaceProps {
   readonly viewport: Viewport;
@@ -25,8 +27,10 @@ export interface MapSurfaceProps {
   /** Whether two fingers may turn the map. Off by default: it is easy to do by accident. */
   readonly rotate?: boolean;
   readonly onResize?: (width: number, height: number) => void;
-  /** Called with what is under the pointer, and with null when it leaves. */
-  readonly onHover?: (at: LatLng | null) => void;
+  /** Called with where the pointer is, and with null when it leaves. */
+  readonly onHover?: (at: ScreenPoint | null) => void;
+  /** Called when a pointer goes down and up in the same place: a click, not a drag. */
+  readonly onPick?: (at: ScreenPoint) => void;
   readonly children?: ReactNode;
 }
 
@@ -46,10 +50,12 @@ export function MapSurface({
   rotate = false,
   onResize,
   onHover,
+  onPick,
   children,
 }: MapSurfaceProps) {
   const host = useRef<HTMLDivElement | null>(null);
   const [gesture, setGesture] = useState<GestureState>(IDLE);
+  const pressedAt = useRef<ScreenPoint | null>(null);
   const size = useElementSize(host);
 
   useEffect(() => {
@@ -76,14 +82,15 @@ export function MapSurface({
     (event: React.PointerEvent<HTMLDivElement>): void => {
       if (onGestureStart !== undefined) onGestureStart();
       event.currentTarget.setPointerCapture(event.pointerId);
+      pressedAt.current = pointIn(event.clientX, event.clientY);
       setGesture((held) => pointerDown(held, viewport, track(event)));
     },
-    [onGestureStart, track, viewport],
+    [onGestureStart, pointIn, track, viewport],
   );
 
   const handleMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>): void => {
-      if (onHover !== undefined) onHover(viewport.unproject(pointIn(event.clientX, event.clientY)));
+      if (onHover !== undefined) onHover(pointIn(event.clientX, event.clientY));
       if (gesture.start === null) return;
       const moved = track(event);
       const others = gesture.pointers.filter((pointer) => pointer.id !== moved.id);
@@ -95,7 +102,7 @@ export function MapSurface({
           : dragTo(gesture, moved);
       if (next !== null) onViewport(next);
     },
-    [gesture, onHover, onViewport, pointIn, rotate, track, viewport],
+    [gesture, onHover, onViewport, pointIn, rotate, track],
   );
 
   const handleLeave = useCallback((): void => {
@@ -107,9 +114,18 @@ export function MapSurface({
       if (event.currentTarget.hasPointerCapture(event.pointerId)) {
         event.currentTarget.releasePointerCapture(event.pointerId);
       }
+      // A click is a press and a release in the same place. Measured against
+      // where the press landed rather than against whether the viewport moved,
+      // because a drag of one pixel still moves it and is plainly not a drag.
+      const down = pressedAt.current;
+      const up = pointIn(event.clientX, event.clientY);
+      if (onPick !== undefined && down !== null) {
+        if (Math.hypot(up.x - down.x, up.y - down.y) <= CLICK_SLOP_PX) onPick(up);
+      }
+      pressedAt.current = null;
       setGesture((held) => pointerUp(held, viewport, event.pointerId));
     },
-    [viewport],
+    [onPick, pointIn, viewport],
   );
 
   const handleKey = useCallback(

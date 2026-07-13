@@ -132,6 +132,29 @@ A fade multiplies whatever the layer already said instead of replacing it, so a
 style that varies its own opacity with the zoom goes on doing that at reduced
 strength.
 
+## Picking
+
+What is under a pixel is answered against the features as they are drawn, not
+against the ground: the index holds each feature's screen box and is rebuilt when
+the camera moves. An index in ground coordinates would need every query
+unprojected and a different notion of "within ten pixels" at each zoom, whereas
+rebuilding this one is a single sort of the boxes.
+
+The index narrows the search and does not decide it. A box overlapping the query
+only means the feature might be near, so each candidate is measured properly: to
+the nearest segment for a path, and to the shape itself for a polygon, which is
+zero anywhere inside it. A hole counts as outside, and the distance then falls
+back to the nearest edge — the hole's own edge, if that is nearest — so a click
+just inside a hole still catches the shape the hole is in.
+
+Hits come back nearest first. Among hits at the same distance, and everything
+inside a polygon is at zero, the one drawn last wins: that is the one the reader
+can see. The default reach is ten pixels, because a fingertip is not a pixel.
+
+A click is a press and a release within a few pixels of each other. Measured
+that way rather than by asking whether the viewport moved, since a drag of one
+pixel moves it and is plainly not a drag.
+
 ## Errors
 
 `MALFORMED_INPUT` for a non-finite pixel ratio, or one that is not positive.
