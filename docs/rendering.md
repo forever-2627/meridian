@@ -33,8 +33,9 @@ Positions are projected through the viewport, so a draw is in screen pixels with
 the origin at the top-left corner of the surface and y downward. Simplification
 happens **after** projection and its tolerance is therefore in pixels — a
 quarter of a pixel by default, which is below what any display can show. A
-tolerance in degrees would be a hundred thousand times coarser at zoom 2 than at
-zoom 18, so a single number could not serve both.
+tolerance in degrees would be sixty-five thousand times coarser at zoom 2 than at
+zoom 18 — sixteen levels, each halving the ground a pixel covers — so a single
+number could not serve both.
 
 A ring is simplified as a ring: the closing point moves with the first one and
 the result is still closed. Simplifying it as an open path is how a polygon

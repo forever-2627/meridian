@@ -1,6 +1,7 @@
 import { require_ } from '../../engine/core/errors.js';
 import { latLng } from '../../engine/geodesy/types.js';
 import type { Feature, Geometry, Position } from '../../engine/format/geometry.js';
+import { allPositions, pathsOf, pointsOf, shapesOf } from '../../engine/format/parts.js';
 import { clipPolylineToBox, clipRingToBox } from '../../engine/geometry/clip.js';
 import {
   boxesIntersect,
@@ -151,41 +152,6 @@ function screenPath(viewport: Viewport, positions: readonly Position[]): Vec2[] 
   return positions.map((at) => toScreen(viewport, at));
 }
 
-/** Every ring of a geometry, whatever shape of polygon it is. */
-function ringsOf(value: Geometry): readonly (readonly Position[])[] {
-  if (value.type === 'Polygon') return value.coordinates as readonly (readonly Position[])[];
-  if (value.type === 'MultiPolygon') {
-    const out: (readonly Position[])[] = [];
-    for (const part of value.coordinates as readonly (readonly (readonly Position[])[])[]) {
-      out.push(...part);
-    }
-    return out;
-  }
-  return [];
-}
-
-/** Every path of a geometry, treating a polygon's rings as closed paths. */
-function pathsOf(value: Geometry): readonly (readonly Position[])[] {
-  switch (value.type) {
-    case 'LineString':
-      return [value.coordinates as readonly Position[]];
-    case 'MultiLineString':
-      return value.coordinates as readonly (readonly Position[])[];
-    case 'Polygon':
-    case 'MultiPolygon':
-      return ringsOf(value);
-    default:
-      return [];
-  }
-}
-
-/** Every point of a geometry, for the kinds that draw one mark per position. */
-function pointsOf(value: Geometry): readonly Position[] {
-  if (value.type === 'Point') return [value.coordinates as Position];
-  if (value.type === 'MultiPoint') return value.coordinates as readonly Position[];
-  return [];
-}
-
 function fillDraws(
   viewport: Viewport,
   styled: StyledFeature,
@@ -196,13 +162,7 @@ function fillDraws(
   const colour = visibleColour(styled.properties, 'fill-colour');
   if (colour === null) return [];
   const draws: FillDraw[] = [];
-  const shapes: readonly (readonly (readonly Position[])[])[] =
-    value.type === 'MultiPolygon'
-      ? (value.coordinates as readonly (readonly (readonly Position[])[])[])
-      : value.type === 'Polygon'
-        ? [value.coordinates as readonly (readonly Position[])[]]
-        : [];
-  for (const shape of shapes) {
+  for (const shape of shapesOf(value)) {
     const rings: Ring[] = [];
     for (const [index, ring] of shape.entries()) {
       const projected = simplifyRing(screenPath(viewport, ring), tolerance);
@@ -369,7 +329,7 @@ export function buildScene(
     if (styles.length === 0) continue;
     const widest = Math.max(...styles.map(bleedOf));
     const surface = boxPad(planeBox(0, 0, viewport.width, viewport.height), widest);
-    const points = screenPath(viewport, positionsFor(value));
+    const points = screenPath(viewport, allPositions(value));
     if (points.length === 0) continue;
     if (!boxesIntersect(surface, boxOfPoints(points))) {
       skipped += 1;
@@ -391,14 +351,6 @@ export function buildScene(
   }
 
   return { width: viewport.width, height: viewport.height, draws, skipped };
-}
-
-/** Every position a geometry carries, flattened, for the extent test. */
-function positionsFor(value: Geometry): readonly Position[] {
-  const out: Position[] = [];
-  out.push(...pointsOf(value));
-  for (const path of pathsOf(value)) out.push(...path);
-  return out;
 }
 
 /** How many draws in a scene came from one layer. */

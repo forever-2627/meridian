@@ -96,7 +96,8 @@ describe('scaleBar', () => {
 
   it('uses most of that room rather than a token stub', () => {
     for (let zoom = 3; zoom <= 18; zoom += 1) {
-      // The worst case is a bound just under a step, which lands on 5/9 of it.
+      // The worst case is a bound just under five, which takes two: a shade
+      // over two fifths of the room. The gaps below one and two are wider.
       expect(scaleBar(at(51.5, zoom), 120).pixels).toBeGreaterThan(120 * 0.4);
     }
   });

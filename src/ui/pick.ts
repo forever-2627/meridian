@@ -1,6 +1,7 @@
 import { require_ } from '../engine/core/errors.js';
 import { latLng } from '../engine/geodesy/types.js';
-import type { Feature, Geometry, Position } from '../engine/format/geometry.js';
+import type { Feature, Position } from '../engine/format/geometry.js';
+import { allPositions, linesOf, pointsOf, shapesOf } from '../engine/format/parts.js';
 import {
   boxOfPoints,
   boxPad,
@@ -56,35 +57,6 @@ export const DEFAULT_PICK_TOLERANCE_PX = 10;
 function screenOf(viewport: Viewport, at: Position): Vec2 {
   const point = viewport.project(latLng(at[0] as number, at[1] as number));
   return vec2(point.x, point.y);
-}
-
-function ringsOf(value: Geometry): readonly (readonly (readonly Position[])[])[] {
-  if (value.type === 'Polygon') return [value.coordinates as readonly (readonly Position[])[]];
-  if (value.type === 'MultiPolygon') {
-    return value.coordinates as readonly (readonly (readonly Position[])[])[];
-  }
-  return [];
-}
-
-function linesOf(value: Geometry): readonly (readonly Position[])[] {
-  if (value.type === 'LineString') return [value.coordinates as readonly Position[]];
-  if (value.type === 'MultiLineString')
-    return value.coordinates as readonly (readonly Position[])[];
-  return [];
-}
-
-function pointsOf(value: Geometry): readonly Position[] {
-  if (value.type === 'Point') return [value.coordinates as Position];
-  if (value.type === 'MultiPoint') return value.coordinates as readonly Position[];
-  return [];
-}
-
-/** Every position a geometry carries, so its extent can be taken. */
-function allPositions(value: Geometry): readonly Position[] {
-  const out: Position[] = [...pointsOf(value)];
-  for (const line of linesOf(value)) out.push(...line);
-  for (const shape of ringsOf(value)) for (const ring of shape) out.push(...ring);
-  return out;
 }
 
 /** The distance from a pixel to the nearest part of a polyline. */
@@ -144,7 +116,7 @@ export function distanceToFeature(viewport: Viewport, feature: Feature, point: V
     );
     if (gap < best) best = gap;
   }
-  for (const shape of ringsOf(value)) {
+  for (const shape of shapesOf(value)) {
     const gap = distanceToShape(
       shape.map((ring) => ring.map((at) => screenOf(viewport, at))),
       point,
