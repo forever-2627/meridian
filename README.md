@@ -42,3 +42,7 @@ Distances are metres, areas square metres, and bearings degrees clockwise from
 true north in `[0, 360)`. A function that cannot produce a meaningful answer
 throws rather than returning a sentinel; the exceptions are listed in
 `docs/errors.md`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

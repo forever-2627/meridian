@@ -4,6 +4,7 @@
   "version": "0.9.0",
   "type": "module",
   "description": "A browser map viewer built on a dependency-free geospatial engine.",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
